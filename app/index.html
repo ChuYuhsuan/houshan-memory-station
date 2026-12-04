@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>复习小助手 1.13.0</title>
+  <title>复习小助手 1.14.1</title>
   <script>try{var _skin=localStorage.getItem('xz_theme_v2');if(!_skin)_skin=localStorage.getItem('xz_theme_v1')==='dark'?'night':'mint';document.documentElement.dataset.skin=_skin;if(_skin==='night')document.documentElement.classList.add('theme-dark');}catch(_){}</script>
   <style>
     :root {
@@ -2142,6 +2142,100 @@
       .theme-palette { right: 16px; bottom: 112px; width: 38px; height: 38px; }
       .theme-panel { right: 12px; bottom: 158px; width: min(252px, calc(100vw - 24px)); }
     }
+    /* ===================== 1.14.1 · 智能学习诊断 ===================== */
+    .dx-panel { background: linear-gradient(155deg, rgba(var(--accent-rgb),.10), var(--card) 42%, var(--card)); }
+    .dx-head { align-items: flex-start; gap: 16px; }
+    .dx-head-main { min-width: 0; }
+    .dx-head h2 { display: flex; align-items: center; gap: 8px; font-size: 17px; }
+    .dx-sub { margin-top: 4px; font-size: 10.5px; color: var(--ink-faint); line-height: 1.65; }
+    .dx-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; flex: 0 0 auto; }
+    .dx-range { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 10px; background: rgba(var(--accent-rgb), .035); }
+    .dx-range button { border: 0; background: transparent; color: var(--ink-soft); border-radius: 7px; padding: 6px 10px; font: inherit; font-size: 10px; cursor: pointer; }
+    .dx-range button:hover { color: var(--sage-deep); background: rgba(var(--accent-rgb), .07); }
+    .dx-range button.active { color: #fff; background: var(--sage); }
+    .dx-generate { white-space: nowrap; font-size: 11px !important; padding: 9px 15px !important; }
+    .dx-generate:disabled { opacity: .6; cursor: wait; }
+    .dx-status { min-height: 18px; display: flex; align-items: center; gap: 7px; margin: 3px 0 12px; font-size: 9.5px; color: var(--ink-faint); }
+    .dx-status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sage); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .1); }
+    .dx-hero { display: grid; grid-template-columns: 132px minmax(0,1fr); align-items: center; gap: 20px; padding: 18px 20px; border: 1px solid var(--border); border-radius: 15px; background: var(--card-solid); }
+    .dx-ring { width: 108px; height: 108px; border-radius: 50%; background: conic-gradient(var(--sage) calc(var(--v) * 1%), rgba(var(--accent-rgb), .10) 0); display: grid; place-items: center; position: relative; margin: 0 auto; }
+    .dx-ring::before { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: var(--card-solid); }
+    .dx-ring > div { position: relative; z-index: 1; text-align: center; }
+    .dx-ring b { display: block; font-size: 25px; line-height: 1.1; color: var(--sage-deep); font-variant-numeric: tabular-nums; }
+    .dx-ring span { display: block; margin-top: 4px; font-size: 9px; color: var(--ink-faint); }
+    .dx-hero-copy { min-width: 0; }
+    .dx-badge { display: inline-block; padding: 3px 9px; border-radius: 99px; background: rgba(var(--accent-rgb), .1); color: var(--sage-deep); font-size: 9px; font-weight: 700; }
+    .dx-hero-copy h3 { margin: 6px 0 5px; font-size: 18px; color: var(--ink); line-height: 1.5; }
+    .dx-hero-copy p { margin: 0; font-size: 11px; color: var(--ink-soft); line-height: 1.8; }
+    .dx-kpis { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 9px; margin-top: 10px; }
+    .dx-kpi { padding: 10px 11px; border: 1px solid var(--border); border-radius: 10px; background: rgba(var(--accent-rgb), .035); }
+    .dx-kpi b { display: block; font-size: 17px; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .dx-kpi span { display: block; margin-top: 3px; font-size: 9px; color: var(--ink-faint); }
+    .dx-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 10px; margin-top: 10px; }
+    .dx-card { padding: 15px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--card-solid); }
+    .dx-card h4 { display: flex; align-items: center; gap: 7px; margin: 0 0 10px; font-size: 11.5px; color: var(--ink); }
+    .dx-card h4::before { content: ''; width: 3px; height: 14px; border-radius: 2px; background: var(--sage); }
+    .dx-trend-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .dx-trend-head h4 { margin: 0; }
+    .dx-trend-head span { font-size: 8.5px; color: var(--ink-faint); }
+    .dx-trend { margin-top: 10px; }
+    .dx-trend-bars { display: flex; align-items: flex-end; gap: 3px; height: 78px; padding-top: 6px; border-bottom: 1px solid var(--border); }
+    .dx-trend-bar { flex: 1; min-width: 2px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; }
+    .dx-trend-bar i { display: block; width: 100%; min-height: 2px; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, var(--sage), rgba(var(--accent-rgb), .45)); opacity: .9; }
+    .dx-trend-bar em { font-style: normal; font-size: 6.5px; color: var(--ink-faint); line-height: 1; white-space: nowrap; }
+    .dx-trend-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 8px; color: var(--ink-faint); }
+    .dx-weak-row { display: grid; grid-template-columns: minmax(0,1fr) 96px 38px; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px dashed var(--border); }
+    .dx-weak-row:first-of-type { padding-top: 0; border-top: 0; }
+    .dx-weak-row .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; color: var(--ink); }
+    .dx-weak-row .bar { height: 6px; overflow: hidden; border-radius: 99px; background: rgba(var(--accent-rgb), .1); }
+    .dx-weak-row .bar i { display: block; height: 100%; border-radius: inherit; background: var(--sage); }
+    .dx-weak-row .rate { text-align: right; font-size: 9.5px; color: var(--ink-soft); }
+    .dx-finding { padding: 9px 0; border-top: 1px dashed var(--border); }
+    .dx-finding:first-of-type { padding-top: 0; border-top: 0; }
+    .dx-finding b { display: block; font-size: 11.5px; color: var(--ink); }
+    .dx-finding .ev { display: block; margin-top: 3px; font-size: 9.5px; color: var(--sage-deep); }
+    .dx-finding p { margin: 4px 0 0; font-size: 10.5px; color: var(--ink-soft); line-height: 1.7; }
+    .dx-priority { display: grid; grid-template-columns: 21px minmax(0,1fr); gap: 8px; padding: 9px 0; border-top: 1px dashed var(--border); }
+    .dx-priority:first-of-type { padding-top: 0; border-top: 0; }
+    .dx-priority i { display: flex; align-items: center; justify-content: center; width: 21px; height: 21px; border-radius: 50%; background: rgba(var(--accent-rgb), .1); color: var(--sage-deep); font-style: normal; font-size: 9px; font-weight: 700; }
+    .dx-priority b { font-size: 11px; color: var(--ink); }
+    .dx-priority p { margin: 3px 0 0; font-size: 10px; color: var(--ink-soft); line-height: 1.65; }
+    .dx-plan { margin-top: 10px; }
+    .dx-plan-row { display: grid; grid-template-columns: 46px minmax(0,1fr) auto; gap: 9px; align-items: baseline; padding: 8px 0; border-top: 1px dashed var(--border); }
+    .dx-plan-row:first-of-type { border-top: 0; }
+    .dx-plan-row span { font-size: 9.5px; color: var(--ink-faint); }
+    .dx-plan-row b { font-size: 10.5px; color: var(--ink); font-weight: 500; }
+    .dx-plan-row em { font-style: normal; font-size: 9px; color: var(--sage-deep); white-space: nowrap; }
+    .dx-evidence { margin-top: 10px; padding: 12px 14px; border: 1px dashed var(--border-strong); border-radius: 10px; background: rgba(var(--accent-rgb), .025); }
+    .dx-evidence h4 { margin: 0 0 7px; font-size: 10px; color: var(--ink-soft); }
+    .dx-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .dx-chip { padding: 4px 8px; border-radius: 99px; background: rgba(var(--accent-rgb), .07); color: var(--ink-soft); font-size: 9.5px; }
+    .dx-note { margin-top: 9px; font-size: 9px; line-height: 1.7; color: var(--ink-faint); }
+    .dx-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 9px; }
+    .dx-empty { padding: 22px 16px; border: 1px dashed var(--border-strong); border-radius: 11px; text-align: center; color: var(--ink-faint); font-size: 10px; line-height: 1.8; }
+    .dx-empty b { display: block; margin-bottom: 3px; color: var(--ink-soft); font-size: 11px; }
+    details.dx-more { margin-top: 8px; }
+    details.dx-more summary { cursor: pointer; color: var(--sage-deep); font-size: 9.5px; }
+    html.theme-dark .dx-panel { background: linear-gradient(155deg, rgba(var(--accent-rgb),.08), var(--card) 42%, var(--card)); }
+    html.theme-dark .dx-range { background: rgba(var(--accent-rgb), .06); }
+    @media (max-width: 860px) {
+      .dx-head { flex-direction: column; }
+      .dx-tools { width: 100%; justify-content: space-between; }
+      .dx-hero { grid-template-columns: 110px minmax(0,1fr); gap: 12px; padding: 14px; }
+      .dx-ring { width: 92px; height: 92px; }
+      .dx-ring b { font-size: 21px; }
+      .dx-kpis { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .dx-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .dx-hero { grid-template-columns: 1fr; }
+      .dx-ring { width: 86px; height: 86px; }
+      .dx-hero-copy h3 { font-size: 15px; }
+      .dx-kpis { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .dx-weak-row { grid-template-columns: minmax(0,1fr) 70px 34px; }
+      .dx-trend-bar em { font-size: 6px; }
+    }
+
   </style>
 </head>
 <body>
@@ -2156,7 +2250,7 @@
       <div class="brand">
         <div class="brand-logo">🌿</div>
         <div class="brand-text">
-          <div class="brand-title">复习小助手 1.13.0</div>
+          <div class="brand-title">复习小助手 1.14.1</div>
           <div class="brand-sub"><span>AI 出题 · 资料驱动</span><span class="demo-mode-badge" id="demoModeBadge" hidden>演示模式</span></div>
         </div>
       </div>
@@ -2453,6 +2547,25 @@
         </section>
 
                 <section class="tab-panel" id="tab-stats">
+          <section class="panel dx-panel" id="dxPanel">
+            <div class="panel-head dx-head">
+              <div class="dx-head-main">
+                <h2>✦ 智能学习诊断</h2>
+                <p class="dx-sub">只读本机统计 · 用证据解释本周状态 · 不修改复习日期</p>
+              </div>
+              <div class="dx-tools">
+                <div class="dx-range" id="dxRange" role="tablist" aria-label="诊断范围">
+                  <button data-dx-range="7" type="button">7 天</button>
+                  <button data-dx-range="14" type="button">14 天</button>
+                  <button data-dx-range="30" type="button">30 天</button>
+                </div>
+                <button class="btn-add-sm dx-generate" id="dxGenerate" type="button">生成诊断</button>
+              </div>
+            </div>
+            <div class="dx-status" id="dxStatus"></div>
+            <div class="dx-content" id="dxContent"></div>
+          </section>
+
           <section class="panel stat-panel">
             <div class="panel-head"><h2>📊 记忆数据</h2><span class="panel-tip">按真实复习日估算</span></div>
             <div class="stat-cards" id="statCards"></div>
@@ -3102,7 +3215,6 @@
     </div>
   </div>
 
-  <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换夜间模式" title="切换夜间模式">🌙</button>
   <button class="theme-palette" id="themePalette" type="button" aria-label="选择界面皮肤" title="选择界面皮肤" aria-expanded="false">◐</button>
   <div class="theme-panel" id="themePanel" hidden>
     <div class="theme-panel-head"><span><b>界面皮肤</b><small>简单清晰，长时间学习更舒服</small></span><button class="theme-panel-close" id="themePanelClose" type="button" aria-label="关闭">✕</button></div>
@@ -9213,17 +9325,12 @@ ${mat ? `\n【资料节选】\n${mat.slice(0, 6000)}` : ''}`;
   'use strict';
   const KEY = 'xz_theme_v2';
   const LEGACY = 'xz_theme_v1';
-  const LAST_LIGHT = 'xz_theme_last_light';
   const root = document.documentElement;
-  const btn = document.getElementById('themeToggle');
   const palette = document.getElementById('themePalette');
   const panel = document.getElementById('themePanel');
   const close = document.getElementById('themePanelClose');
   const skins = ['mint', 'ocean', 'paper', 'graphite', 'night'];
   const names = { mint: '薄荷青', ocean: '雾蓝', paper: '暖纸', graphite: '石墨', night: '墨夜' };
-  let lastLight = 'mint';
-  try { lastLight = localStorage.getItem(LAST_LIGHT) || 'mint'; } catch (_) {}
-  if (!skins.includes(lastLight) || lastLight === 'night') lastLight = 'mint';
 
   function apply(skin, persist) {
     if (!skins.includes(skin)) skin = 'mint';
@@ -9232,11 +9339,6 @@ ${mat ? `\n【资料节选】\n${mat.slice(0, 6000)}` : ''}`;
     if (persist) {
       try { localStorage.setItem(KEY, skin); localStorage.setItem(LEGACY, skin === 'night' ? 'dark' : 'light'); } catch (_) {}
     }
-    if (btn) {
-      btn.textContent = skin === 'night' ? '☀️' : '🌙';
-      btn.title = skin === 'night' ? '切换浅色皮肤' : '切换夜间模式';
-      btn.setAttribute('aria-label', btn.title);
-    }
     document.querySelectorAll('.theme-skin').forEach((b) => b.classList.toggle('active', b.dataset.skin === skin));
     if (palette) palette.title = '界面皮肤 · ' + (names[skin] || skin);
   }
@@ -9244,20 +9346,6 @@ ${mat ? `\n【资料节选】\n${mat.slice(0, 6000)}` : ''}`;
   let saved = 'mint';
   try { saved = localStorage.getItem(KEY) || (localStorage.getItem(LEGACY) === 'dark' ? 'night' : 'mint'); } catch (_) {}
   apply(saved, false);
-  if (saved !== 'night') lastLight = saved;
-
-  if (btn) {
-    btn.addEventListener('click', () => {
-      const current = root.dataset.skin || 'mint';
-      if (current === 'night') {
-        apply(lastLight, true);
-      } else {
-        lastLight = current;
-        try { localStorage.setItem(LAST_LIGHT, current); } catch (_) {}
-        apply('night', true);
-      }
-    });
-  }
 
   function togglePanel(open) {
     if (!panel) return;
@@ -9269,9 +9357,7 @@ ${mat ? `\n【资料节选】\n${mat.slice(0, 6000)}` : ''}`;
   if (close) close.addEventListener('click', () => togglePanel(false));
   document.querySelectorAll('.theme-skin').forEach((item) => {
     item.addEventListener('click', () => {
-      const skin = item.dataset.skin;
-      if (skin !== 'night') { lastLight = skin; try { localStorage.setItem(LAST_LIGHT, skin); } catch (_) {} }
-      apply(skin, true);
+      apply(item.dataset.skin, true);
       togglePanel(false);
     });
   });
@@ -9527,6 +9613,561 @@ ${mat ? `\n【资料节选】\n${mat.slice(0, 6000)}` : ''}`;
     render();
   });
 })();
+  </script>
+  <script>
+(function () {
+  'use strict';
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const bridge = window.aiBridge;
+  const KEY = 'xz_ai_diag_v1';
+  const RANGE_KEY = 'xz_ai_diag_range_v1';
+  const STATUS = ['稳定', '推进', '波动', '需关注', '数据不足'];
+  let range = 7;
+  try { range = Number(localStorage.getItem(RANGE_KEY)) || 7; } catch (_) {}
+  if (![7, 14, 30].includes(range)) range = 7;
+
+  const esc = (s) => escapeHtml(String(s == null ? '' : s));
+  const pct = (r) => Math.round((r || 0) * 100);
+  const nowKey = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+  const dateKey = (ts) => {
+    const d = new Date(ts);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+
+  function demoActive() {
+    return !!(window.XZDemo && window.XZDemo.active());
+  }
+
+  function items() {
+    const all = (typeof data !== 'undefined' && Array.isArray(data)) ? data : [];
+    return demoActive() ? all.filter((x) => x.demo) : all;
+  }
+
+  function attempts() {
+    const all = window.QuizKit && typeof window.QuizKit.loadAttempts === 'function'
+      ? window.QuizKit.loadAttempts()
+      : [];
+    if (!demoActive()) return Array.isArray(all) ? all : [];
+    const ids = new Set(items().map((x) => x.id));
+    return (Array.isArray(all) ? all : []).filter((x) => ids.has(x.pointId));
+  }
+
+  function buildSnapshot() {
+    const points = items();
+    const all = attempts();
+    const since = Date.now() - range * 864e5;
+    const recent = all.filter((x) => x.at >= since);
+    const correct = recent.filter((x) => x.correct).length;
+    const activeDays = new Set(recent.map((x) => dateKey(x.at))).size;
+    const materialPoints = points.filter((x) => Array.isArray(x.materials) && x.materials.length).length;
+    const map = new Map();
+    recent.forEach((x) => {
+      const id = x.pointId || 'unknown';
+      const g = map.get(id) || { id, name: x.pointName || '', n: 0, c: 0 };
+      g.n += 1;
+      if (x.correct) g.c += 1;
+      map.set(id, g);
+    });
+    const weakPoints = [...map.values()]
+      .filter((g) => g.n >= 2 && g.c / g.n < 0.6)
+      .map((g) => ({
+        id: g.id,
+        name: g.name || ((points.find((x) => x.id === g.id) || {}).name || '未命名'),
+        attempts: g.n,
+        correct: g.c,
+        rate: pct(g.c / g.n)
+      }))
+      .sort((a, b) => a.rate - b.rate)
+      .slice(0, 6);
+
+    let groups = [];
+    try {
+      if (typeof groupedOpenTasks === 'function') groups = groupedOpenTasks() || [];
+    } catch (_) {}
+    const dueCount = groups.reduce((s, g) => s + (g.dueCount || 1), 0);
+    const overdueCount = groups.filter((g) => g.earliestDate && g.earliestDate < nowKey()).length;
+    const todayDone = points.reduce((sum, it) => {
+      const b = (it.baseDates || []).filter((d) => d === nowKey()).length;
+      const r = (it.rollDates || []).filter((d) => d === nowKey()).length;
+      return sum + b + r;
+    }, 0);
+    const openCount = groups.length;
+    const completion = todayDone + openCount
+      ? Math.round((todayDone / (todayDone + openCount)) * 100)
+      : 0;
+    const daily = [];
+    for (let i = range - 1; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      const key = dateKey(d.getTime());
+      const day = recent.filter((x) => dateKey(x.at) === key);
+      daily.push({
+        key,
+        label: `${d.getMonth() + 1}/${d.getDate()}`,
+        attempts: day.length,
+        correct: day.filter((x) => x.correct).length,
+        rate: day.length ? pct(day.filter((x) => x.correct).length / day.length) : 0
+      });
+    }
+
+    return {
+      periodDays: range,
+      generatedAt: new Date().toISOString(),
+      totals: {
+        points: points.length,
+        materials: materialPoints,
+        attempts: recent.length,
+        correct,
+        correctRate: recent.length ? pct(correct / recent.length) : 0,
+        activeDays,
+        wrong: recent.filter((x) => !x.correct).length,
+        dueCount,
+        overdueCount,
+        todayDone,
+        todayOpen: openCount,
+        completion
+      },
+      daily,
+      weakPoints,
+      dueSoon: groups.slice(0, 6).map((g) => ({
+        name: (g.it && g.it.name) || '未命名',
+        date: g.earliestDate || '',
+        dueCount: g.dueCount || 1,
+        overdue: !!(g.earliestDate && g.earliestDate < nowKey())
+      }))
+    };
+  }
+
+  function localStatus(t) {
+    if (!t.attempts) return '数据不足';
+    if (t.correctRate >= 80 && t.activeDays >= 3) return '稳定';
+    if (t.correctRate >= 60) return '推进';
+    return '需关注';
+  }
+
+  function localReport(s) {
+    const t = s.totals;
+    const status = localStatus(t);
+    const weak = s.weakPoints;
+    const topWeak = weak.slice(0, 3);
+    const findings = [];
+    if (t.attempts) {
+      findings.push({
+        title: '答题状态',
+        evidence: `近 ${s.periodDays} 天 ${t.attempts} 次作答，正确率 ${t.correctRate}%`,
+        meaning: t.correctRate >= 75
+          ? '基础掌握较稳，下一步重点应放在迁移和易错点。'
+          : '正确率仍有提升空间，建议先减少新内容，增加错题重做。'
+      });
+    } else {
+      findings.push({
+        title: '数据不足',
+        evidence: `近 ${s.periodDays} 天没有答题记录`,
+        meaning: '先完成一次小测或 AI 带练，才能形成可比较的诊断。'
+      });
+    }
+    if (weak.length) {
+      findings.push({
+        title: '薄弱集中点',
+        evidence: topWeak.map((x) => `${x.name} ${x.rate}%`).join('；'),
+        meaning: '这些知识点错误更集中，适合优先做短时、重复的针对性练习。'
+      });
+    }
+    if (t.dueCount) {
+      findings.push({
+        title: '复习负载',
+        evidence: `${t.dueCount} 项待复习，其中 ${t.overdueCount} 个知识点已逾期`,
+        meaning: t.overdueCount
+          ? '先清理逾期项，避免旧账继续滚大。'
+          : '当前到期任务可控，可以按计划推进。'
+      });
+    }
+    findings.push({
+      title: '资料覆盖',
+      evidence: `${t.materials}/${t.points} 个知识点已挂资料`,
+      meaning: t.points && t.materials / t.points < 0.6
+        ? '资料覆盖偏低，挖空和资料约束题的可生成范围会受限。'
+        : '资料覆盖基本可用，继续补充薄弱点的原文依据即可。'
+    });
+
+    const priorities = topWeak.length
+      ? topWeak.map((x) => ({
+        point: x.name,
+        reason: `近 ${s.periodDays} 天正确率 ${x.rate}%（${x.correct}/${x.attempts}）`,
+        action: '先看 1 段原文，再做 3 道同点题，最后复述错因'
+      }))
+      : (s.dueSoon.length
+        ? s.dueSoon.slice(0, 3).map((x) => ({
+          point: x.name,
+          reason: x.overdue ? '已逾期，优先清理' : `到期 ${x.date}`,
+          action: '先完成一次复习，再决定是否加练'
+        }))
+        : [{
+          point: '建立第一条学习记录',
+          reason: '当前缺少可诊断的答题数据',
+          action: '从今日复习里选 1 个知识点，做一组 3–5 题'
+        }]);
+
+    const plan = [
+      { when: '今天', action: t.dueCount ? '先清 1 个逾期/到期知识点，再做一组短测' : '完成 1 组 5 题小测，建立基线', minutes: 15 },
+      { when: '本周', action: topWeak.length ? `围绕「${topWeak[0].name}」做 2 次错题重做` : '选 1 个薄弱单元，补 1 份资料并做挖空', minutes: 20 },
+      { when: '周末', action: '回看本周正确率与错题重做率，保留有效做法', minutes: 10 }
+    ];
+
+    return {
+      headline: t.attempts
+        ? `近 ${s.periodDays} 天正确率 ${t.correctRate}%，${status === '稳定' ? '保持节奏' : status === '推进' ? '稳步推进' : '先处理薄弱点'}`
+        : `近 ${s.periodDays} 天还没有答题记录`,
+      status,
+      summary: t.attempts
+        ? `近 ${s.periodDays} 天完成 ${t.attempts} 次作答，覆盖 ${t.activeDays} 个学习日，正确率 ${t.correctRate}%。当前有 ${t.dueCount} 项待复习，${weak.length} 个知识点进入薄弱观察。建议先处理${weak.length ? '薄弱点' : '到期任务'}，再用短测验证是否真正掌握。`
+        : '当前没有足够的答题记录，暂时不能判断掌握趋势。建议先完成一次 3–5 题的小测，系统会在下一次生成时给出对比。',
+      findings,
+      priorities,
+      plan,
+      risk: '诊断只基于本机聚合统计，不替代教师判断；涉及复习日期和掌握度的调整不会自动执行。',
+      disclaimer: '本报告用于学习辅助，不构成医学诊断、治疗或用药建议。'
+    };
+  }
+
+  function parseJson(text) {
+    try { return JSON.parse(text); } catch (_) {}
+    const m = String(text || '').match(/\{[\s\S]*\}/);
+    if (!m) throw new Error('AI 没有返回 JSON');
+    return JSON.parse(m[0]);
+  }
+
+  function normalizeReport(raw, s) {
+    if (!raw || typeof raw !== 'object') throw new Error('AI 报告为空');
+    const fallback = localReport(s);
+    const text = (v, d) => (typeof v === 'string' && v.trim()) ? v.trim() : d;
+    const list = (v) => Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : [];
+    const report = {
+      headline: text(raw.headline, fallback.headline).slice(0, 80),
+      status: STATUS.includes(raw.status) ? raw.status : fallback.status,
+      summary: text(raw.summary, fallback.summary).slice(0, 500),
+      findings: list(raw.findings).slice(0, 4).map((x) => ({
+        title: text(x.title, '观察'),
+        evidence: text(x.evidence, ''),
+        meaning: text(x.meaning, '')
+      })),
+      priorities: list(raw.priorities).slice(0, 4).map((x) => ({
+        point: text(x.point, '待确认'),
+        reason: text(x.reason, ''),
+        action: text(x.action, '')
+      })),
+      plan: list(raw.plan).slice(0, 5).map((x) => ({
+        when: text(x.when, '本周'),
+        action: text(x.action, ''),
+        minutes: Number.isFinite(Number(x.minutes)) ? Number(x.minutes) : 15
+      })),
+      risk: text(raw.risk, fallback.risk),
+      disclaimer: text(raw.disclaimer, fallback.disclaimer)
+    };
+    if (!report.findings.length) report.findings = fallback.findings;
+    if (!report.priorities.length) report.priorities = fallback.priorities;
+    if (!report.plan.length) report.plan = fallback.plan;
+    return report;
+  }
+
+  const state = {
+    snapshot: null,
+    report: null,
+    ai: false,
+    at: 0
+  };
+
+  function loadStored() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (raw && raw.report && raw.snapshot && raw.snapshot.periodDays === range) {
+        state.snapshot = raw.snapshot;
+        state.report = raw.report;
+        state.ai = !!raw.ai;
+        state.at = raw.at || 0;
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  function saveStored() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        at: state.at,
+        range,
+        ai: state.ai,
+        snapshot: state.snapshot,
+        report: state.report
+      }));
+      localStorage.setItem(RANGE_KEY, String(range));
+    } catch (_) {}
+  }
+
+  function fmtAt(ts) {
+    if (!ts) return '';
+    const d = new Date(ts);
+    return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  }
+
+  function findingHtml(x) {
+    return `
+      <div class="dx-finding">
+        <b>${esc(x.title)}</b>
+        ${x.evidence ? `<span class="ev">${esc(x.evidence)}</span>` : ''}
+        ${x.meaning ? `<p>${esc(x.meaning)}</p>` : ''}
+      </div>`;
+  }
+
+  function findingsHtml(report) {
+    if (!report.findings.length) return '<div class="dx-empty">暂无关键发现。</div>';
+    const shown = report.findings.slice(0, 2);
+    const rest = report.findings.slice(2);
+    return shown.map(findingHtml).join('') + (rest.length
+      ? `<details class="dx-more"><summary>查看其余 ${rest.length} 条</summary>${rest.map(findingHtml).join('')}</details>`
+      : '');
+  }
+
+  function prioritiesHtml(report) {
+    if (!report.priorities.length) return '<div class="dx-empty">暂无优先项。</div>';
+    return report.priorities.slice(0, 2).map((x, i) => `
+      <div class="dx-priority">
+        <i>${i + 1}</i>
+        <div><b>${esc(x.point)}</b>${x.reason ? `<p>${esc(x.reason)}</p>` : ''}${x.action ? `<p>${esc(x.action)}</p>` : ''}</div>
+      </div>`).join('');
+  }
+
+  function weakBars(s) {
+    if (!s.weakPoints.length) return '<div class="dx-empty">暂无连续低正确率的知识点，保持当前节奏。</div>';
+    return s.weakPoints.slice(0, 3).map((x) => `
+      <div class="dx-weak-row">
+        <span class="name" title="${esc(x.name)}">${esc(x.name)}</span>
+        <span class="bar"><i style="width:${Math.max(4, x.rate)}%"></i></span>
+        <span class="rate">${x.rate}%</span>
+      </div>`).join('');
+  }
+
+  function trendHtml(s) {
+    const t = s.totals;
+    if (!t.attempts) return '<div class="dx-empty">完成第一组答题后，这里会出现每日正确率趋势。</div>';
+    const days = s.daily || [];
+    const max = Math.max(1, ...days.map((x) => x.attempts));
+    const show = days.length > 14 ? days.slice(-14) : days;
+    const bars = show.map((x) => `
+      <span class="dx-trend-bar" title="${esc(x.key)} · ${x.attempts} 题 · ${x.rate}%">
+        <i style="height:${Math.max(3, Math.round(x.attempts / max * 100))}%"></i>
+        <em>${esc(x.label)}</em>
+      </span>`).join('');
+    return `<div class="dx-trend-bars">${bars}</div>
+      <div class="dx-trend-foot"><span>柱高 = 答题次数</span><span>最近 ${show.length} 天</span></div>`;
+  }
+
+  function planHtml(report) {
+    if (!report.plan.length) return '<div class="dx-empty">暂无执行建议。</div>';
+    return report.plan.map((x) => `
+      <div class="dx-plan-row">
+        <span>${esc(x.when)}</span>
+        <b>${esc(x.action)}</b>
+        <em>${Number(x.minutes) || 0} 分钟</em>
+      </div>`).join('');
+  }
+
+  function evidenceHtml(s) {
+    const t = s.totals;
+    const chips = [
+      `答题 ${t.attempts} 次`,
+      `正确率 ${t.attempts ? t.correctRate + '%' : '—'}`,
+      `学习日 ${t.activeDays} 天`,
+      `待复习 ${t.dueCount} 项`,
+      `逾期 ${t.overdueCount} 个`,
+      `资料覆盖 ${t.points ? Math.round(t.materials / t.points * 100) : 0}%`
+    ];
+    if (s.weakPoints.length) chips.push('薄弱点 ' + s.weakPoints.length + ' 个');
+    return chips.map((x) => `<span class="dx-chip">${esc(x)}</span>`).join('');
+  }
+
+  function render() {
+    const statusBox = $('#dxStatus');
+    const content = $('#dxContent');
+    if (!statusBox || !content) return;
+    const s = (state.report && state.snapshot) ? state.snapshot : buildSnapshot();
+    state.snapshot = s;
+    const t = s.totals;
+    const report = state.report || localReport(s);
+    const hasReport = !!state.report;
+    statusBox.innerHTML = hasReport
+      ? `<span class="dx-status-dot"></span>${state.ai ? '智能诊断' : '本地诊断'} · 近 ${s.periodDays} 天 · 生成于 ${esc(fmtAt(state.at))}`
+      : `<span class="dx-status-dot"></span>本地预览 · 点击「生成诊断」开始分析 · 近 ${s.periodDays} 天`;
+
+    if (!t.points) {
+      content.innerHTML = `<div class="dx-empty"><b>还没有知识点</b>先在知识库添加知识点并完成一次复习，诊断才有可用的数据。</div>`;
+      return;
+    }
+
+    content.innerHTML = `
+      <div class="dx-hero">
+        <div class="dx-ring" style="--v:${t.attempts ? t.correctRate : 0}"><div><b>${t.attempts ? t.correctRate + '%' : '—'}</b><span>近 ${s.periodDays} 天正确率</span></div></div>
+        <div class="dx-hero-copy">
+          <span class="dx-badge">${esc(report.status)}</span>
+          <h3>${esc(report.headline)}</h3>
+          <p>${esc(report.summary)}</p>
+        </div>
+      </div>
+      <div class="dx-kpis">
+        <div class="dx-kpi"><b>${t.attempts}</b><span>答题次数</span></div>
+        <div class="dx-kpi"><b>${t.activeDays}</b><span>学习天数</span></div>
+        <div class="dx-kpi"><b>${t.dueCount}</b><span>待复习</span></div>
+        <div class="dx-kpi"><b>${t.overdueCount}</b><span>逾期知识点</span></div>
+        <div class="dx-kpi"><b>${t.points ? Math.round(t.materials / t.points * 100) : 0}%</b><span>资料覆盖</span></div>
+      </div>
+      <div class="dx-grid">
+        <div class="dx-card">
+          <div class="dx-trend-head"><h4>答题趋势</h4><span>近 ${s.periodDays} 天</span></div>
+          <div class="dx-trend">${trendHtml(s)}</div>
+        </div>
+        <div class="dx-card"><h4>薄弱点</h4>${weakBars(s)}</div>
+      </div>
+      <div class="dx-grid">
+        <div class="dx-card"><h4>关键发现</h4>${findingsHtml(report)}</div>
+        <div class="dx-card"><h4>优先处理</h4>${prioritiesHtml(report)}</div>
+      </div>
+      <div class="dx-card dx-plan"><h4>执行建议</h4>${planHtml(report)}</div>
+      <div class="dx-evidence"><h4>诊断依据</h4><div class="dx-chip-row">${evidenceHtml(s)}</div></div>
+      <div class="dx-note">${esc(report.risk || '')}<br>${esc(report.disclaimer || '')}</div>
+      <div class="dx-actions"><button class="btn-mini" id="dxCopy" type="button">复制诊断</button></div>`;
+  }
+
+  function reportText(report, s) {
+    const lines = [
+      `智能学习诊断 · 近 ${s.periodDays} 天`,
+      `状态：${report.status}`,
+      report.headline,
+      '',
+      report.summary,
+      '',
+      '关键发现：',
+      ...report.findings.map((x) => `- ${x.title}${x.evidence ? '｜' + x.evidence : ''}${x.meaning ? '：' + x.meaning : ''}`),
+      '',
+      '下周优先：',
+      ...report.priorities.map((x, i) => `${i + 1}. ${x.point}${x.reason ? '（' + x.reason + '）' : ''}${x.action ? '：' + x.action : ''}`),
+      '',
+      '执行建议：',
+      ...report.plan.map((x) => `- ${x.when}：${x.action}（${x.minutes} 分钟）`),
+      '',
+      '诊断依据：',
+      ...evidenceHtml(s).replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean)
+    ];
+    return lines.join('\n');
+  }
+
+  async function generate() {
+    const btn = $('#dxGenerate');
+    if (!btn) return;
+    const s = buildSnapshot();
+    state.snapshot = s;
+    btn.disabled = true;
+    btn.textContent = '分析中…';
+    const statusBox = $('#dxStatus');
+    if (statusBox) statusBox.innerHTML = '<span class="dx-status-dot"></span>正在分析 · 仅发送聚合统计';
+    let report = null;
+    let ai = false;
+    try {
+      if (bridge && typeof bridge.chat === 'function') {
+        const prompt = {
+          role: 'system',
+          content: [
+            '你是医学院学习软件中的学习诊断助手，不是医生。',
+            '只能依据用户给出的聚合统计和薄弱点，不得编造数字、知识点或原因。',
+            '输出严格 JSON，不要 Markdown，不要额外解释。',
+            'JSON 结构：',
+            '{"headline":"不超过30字","status":"稳定|推进|波动|需关注|数据不足","summary":"80-150字","findings":[{"title":"短标题","evidence":"引用输入中的数字或名称","meaning":"这说明什么"}],"priorities":[{"point":"知识点名","reason":"依据","action":"可执行动作"}],"plan":[{"when":"今天|本周|周末","action":"动作","minutes":数字}],"risk":"一句边界说明","disclaimer":"学习辅助免责声明"}',
+            'findings、priorities、plan 各 2–4 条；没有数据时明确说数据不足，不要硬判断。'
+          ].join('')
+        };
+        const user = { role: 'user', content: JSON.stringify(s) };
+        let hasKey = true;
+        if (typeof bridge.getConfig === 'function') {
+          try {
+            const cfg = await bridge.getConfig();
+            hasKey = !!(cfg && cfg.hasKey);
+          } catch (_) {
+            hasKey = false;
+          }
+        }
+        if (!hasKey) throw new Error('未配置 AI');
+        const text = await Promise.race([
+          bridge.chat({
+            id: 'dx-' + Date.now().toString(36),
+            messages: [prompt, user],
+            temperature: 0.35,
+            maxTokens: 1800,
+            json: true
+          }),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('诊断请求超时')), 25000))
+        ]);
+        report = normalizeReport(parseJson(text), s);
+        ai = true;
+      }
+    } catch (e) {
+      report = null;
+      ai = false;
+    }
+    if (!report) report = localReport(s);
+    state.report = report;
+    state.ai = ai;
+    state.at = Date.now();
+    saveStored();
+    render();
+    btn.disabled = false;
+    btn.textContent = '生成诊断';
+    if (typeof toast === 'function') toast(ai ? '智能诊断已生成' : '已生成本地诊断（智能分析暂不可用）');
+  }
+
+  function init() {
+    if (!$('#dxPanel')) return;
+    loadStored();
+    state.snapshot = state.snapshot || buildSnapshot();
+    render();
+    $$('#dxRange [data-dx-range]').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.dxRange) === range);
+      b.addEventListener('click', () => {
+        const v = Number(b.dataset.dxRange);
+        if (![7, 14, 30].includes(v) || v === range) return;
+        range = v;
+        state.report = null;
+        state.ai = false;
+        state.at = 0;
+        state.snapshot = buildSnapshot();
+        $$('#dxRange [data-dx-range]').forEach((x) => x.classList.toggle('active', x === b));
+        saveStored();
+        render();
+      });
+    });
+    $('#dxGenerate')?.addEventListener('click', generate);
+    $('#dxContent')?.addEventListener('click', (e) => {
+      if (!e.target.closest('#dxCopy')) return;
+      const text = reportText(state.report || localReport(state.snapshot), state.snapshot);
+      navigator.clipboard.writeText(text).then(() => {
+        if (typeof toast === 'function') toast('诊断已复制');
+      }).catch(() => {
+        if (typeof toast === 'function') toast('复制失败');
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.nav-item[data-tab="stats"]')) setTimeout(render, 60);
+    });
+  }
+
+  window.AIDiagnosis = { render, generate, buildSnapshot };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
   </script>
   <div class="help-pop" id="helpPop" hidden role="dialog" aria-modal="false" aria-labelledby="helpTitle">
     <div class="help-pop-head"><b id="helpTitle"></b><button class="help-pop-close" id="helpClose" type="button" aria-label="关闭说明">×</button></div>
