@@ -1,8 +1,8 @@
 {
   "name": "review-assistant-31",
   "productName": "复习小助手3.1",
-  "version": "1.14.1",
-  "description": "复习小助手 1.14.1 · 诊断可视化优化",
+  "version": "1.14.2",
+  "description": "复习小助手 1.14.2 · 首次 AI 配置引导",
   "author": "yorkx",
   "license": "UNLICENSED",
   "private": true,
@@ -53,20 +53,20 @@
       ]
     },
     "nsis": {
-      "artifactName": "复习小助手1.14.1.exe",
+      "artifactName": "复习小助手1.14.2.exe",
       "oneClick": false,
       "perMachine": false,
       "allowElevation": true,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "复习小助手1.14.1",
+      "shortcutName": "复习小助手1.14.2",
       "deleteAppDataOnUninstall": false,
       "runAfterFinish": true,
       "language": "2052"
     },
     "portable": {
-      "artifactName": "复习小助手1.14.1-便携版.exe",
+      "artifactName": "复习小助手1.14.2-便携版.exe",
       "unpackDirName": "ReviewAssistant31"
     }
   },

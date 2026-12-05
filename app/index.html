@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>复习小助手 1.14.1</title>
+  <title>复习小助手 1.14.2</title>
   <script>try{var _skin=localStorage.getItem('xz_theme_v2');if(!_skin)_skin=localStorage.getItem('xz_theme_v1')==='dark'?'night':'mint';document.documentElement.dataset.skin=_skin;if(_skin==='night')document.documentElement.classList.add('theme-dark');}catch(_){}</script>
   <style>
     :root {
@@ -2142,6 +2142,59 @@
       .theme-palette { right: 16px; bottom: 112px; width: 38px; height: 38px; }
       .theme-panel { right: 12px; bottom: 158px; width: min(252px, calc(100vw - 24px)); }
     }
+    /* ===================== 1.14.2 · 首次 AI 配置引导 ===================== */
+    .api-guide-entry {
+      width: 100%; padding: 9px 11px; border: 1px solid rgba(var(--accent-rgb), .28);
+      border-radius: 11px; background: rgba(var(--accent-rgb), .07); color: var(--sage-deep);
+      font: inherit; font-size: 11.5px; font-weight: 600; text-align: left; cursor: pointer;
+    }
+    .api-guide-entry:hover { background: rgba(var(--accent-rgb), .13); border-color: rgba(var(--accent-rgb), .42); }
+    .api-guide-entry[hidden], .api-guide-card[hidden] { display: none !important; }
+    .api-guide-card {
+      position: fixed; right: 26px; bottom: 180px; z-index: 44;
+      width: min(326px, calc(100vw - 32px)); box-sizing: border-box; padding: 16px;
+      border: 1px solid var(--border-strong); border-radius: 16px; background: var(--card-solid);
+      color: var(--ink); box-shadow: 0 18px 46px rgba(31, 55, 47, .18);
+      animation: modalIn .28s var(--ease-spring) both;
+    }
+    .api-guide-head { display: flex; align-items: flex-start; gap: 10px; }
+    .api-guide-mark {
+      flex: 0 0 auto; width: 30px; height: 30px; display: grid; place-items: center;
+      border-radius: 9px; background: rgba(var(--accent-rgb), .12); color: var(--sage-deep);
+      font-size: 11px; font-weight: 800; letter-spacing: .3px;
+    }
+    .api-guide-heading { flex: 1; min-width: 0; }
+    .api-guide-heading h3 { margin: 0; font-size: 14px; line-height: 1.45; }
+    .api-guide-heading p { margin: 3px 0 0; color: var(--ink-faint); font-size: 10.5px; line-height: 1.55; }
+    .api-guide-close {
+      flex: 0 0 auto; width: 25px; height: 25px; padding: 0; border: 0; border-radius: 7px;
+      background: transparent; color: var(--ink-faint); font-size: 15px; cursor: pointer;
+    }
+    .api-guide-close:hover { background: rgba(var(--accent-rgb), .08); color: var(--ink); }
+    .api-guide-body { margin: 12px 0 0; color: var(--ink-soft); font-size: 12px; line-height: 1.75; }
+    .api-guide-actions { display: flex; align-items: center; gap: 8px; margin-top: 13px; }
+    .api-guide-actions .btn-add-sm { padding: 8px 14px; font-size: 12px; }
+    .api-guide-actions .btn-mini { font-size: 11px; }
+    .api-guide-privacy { margin: 10px 0 0; color: var(--ink-faint); font-size: 9.5px; line-height: 1.55; }
+    .ai-config-attention { animation: aiConfigPulse 1.5s ease both; }
+    @keyframes aiConfigPulse {
+      0%, 100% { box-shadow: var(--shadow, 0 8px 24px rgba(44,62,80,.06)); }
+      35% { box-shadow: 0 0 0 4px rgba(var(--accent-rgb), .18), var(--shadow, 0 8px 24px rgba(44,62,80,.06)); }
+    }
+    /* 弹窗、确认框、AI/资料面板或皮肤面板打开时，引导临时让位，关闭后恢复原状态。 */
+    body:has(.modal-mask:not([hidden]), .dialog-mask:not([hidden]), .ai-mask:not([hidden]), .mat-mask:not([hidden]), .theme-panel:not([hidden])) .api-guide-card {
+      visibility: hidden; opacity: 0; pointer-events: none;
+    }
+    html.theme-dark .api-guide-card { box-shadow: 0 18px 46px rgba(0,0,0,.38); }
+    @media (max-width: 860px) {
+      .api-guide-entry { display: none !important; }
+      .api-guide-card { right: 16px; bottom: 166px; }
+    }
+    @media (max-width: 420px) {
+      .api-guide-card { padding: 14px; }
+      .api-guide-body { font-size: 11.5px; }
+    }
+
     /* ===================== 1.14.1 · 智能学习诊断 ===================== */
     .dx-panel { background: linear-gradient(155deg, rgba(var(--accent-rgb),.10), var(--card) 42%, var(--card)); }
     .dx-head { align-items: flex-start; gap: 16px; }
@@ -2250,7 +2303,7 @@
       <div class="brand">
         <div class="brand-logo">🌿</div>
         <div class="brand-text">
-          <div class="brand-title">复习小助手 1.14.1</div>
+          <div class="brand-title">复习小助手 1.14.2</div>
           <div class="brand-sub"><span>AI 出题 · 资料驱动</span><span class="demo-mode-badge" id="demoModeBadge" hidden>演示模式</span></div>
         </div>
       </div>
@@ -2264,6 +2317,7 @@
         <button class="nav-item" data-tab="about"><span class="nav-ico">✦</span>关于我们</button>
       </nav>
       <div class="side-countdown" id="sideCountdown" hidden></div>
+      <button class="api-guide-entry" id="apiGuideEntry" type="button" hidden>AI 配置引导 <span aria-hidden="true">→</span></button>
       <div class="sidebar-foot">本地运行 · Ctrl 1–6 切换</div>
     </aside>
 
@@ -2439,7 +2493,7 @@
             <p class="hint">可添加多个考试/节点；侧栏显示最近两个，点击可回到这里。</p>
           </section>
 
-          <section class="panel">
+          <section class="panel" id="aiServicePanel">
             <div class="panel-head"><h2>AI 服务</h2><span class="panel-tip" id="aiStatus">检测中…</span></div>
             <div class="set-grid two">
               <div class="field"><label for="aiProvider">平台</label>
@@ -2464,6 +2518,7 @@
             <div class="ai-actions">
               <button class="btn-add-sm" id="aiSave" type="button">保存并测试</button>
               <button class="btn-mini" id="aiClear" type="button">清除 Key</button>
+              <button class="btn-mini" id="aiGuideAgain" type="button" hidden>配置引导</button>
               <span class="ai-test" id="aiTest"></span>
             </div>
             <p class="hint">Key 加密保存在本机；AI 调用会消耗 token。</p>
@@ -3213,6 +3268,23 @@
         <button class="btn-done-sm" id="dlgOk" type="button">确定</button>
       </div>
     </div>
+  </div>
+
+  <div class="api-guide-card" id="apiGuideCard" role="dialog" aria-modal="false" aria-labelledby="apiGuideTitle" aria-describedby="apiGuideBody" hidden>
+    <div class="api-guide-head">
+      <span class="api-guide-mark" aria-hidden="true">AI</span>
+      <div class="api-guide-heading">
+        <h3 id="apiGuideTitle">先完成 AI 配置</h3>
+        <p>只需配置一次，之后可在复习设置中修改</p>
+      </div>
+      <button class="api-guide-close" id="apiGuideClose" type="button" aria-label="关闭配置引导" title="关闭">✕</button>
+    </div>
+    <p class="api-guide-body" id="apiGuideBody">AI 出题、带练和学习诊断需要先配置模型服务与 API Key。今日复习、知识库等本地功能可直接使用。</p>
+    <div class="api-guide-actions">
+      <button class="btn-add-sm" id="apiGuideGo" type="button">去配置</button>
+      <button class="btn-mini" id="apiGuideLater" type="button">稍后再说</button>
+    </div>
+    <p class="api-guide-privacy">Key 仅加密保存在本机。关闭后可从侧栏或「复习设置 → AI 服务」再次打开本引导。</p>
   </div>
 
   <button class="theme-palette" id="themePalette" type="button" aria-label="选择界面皮肤" title="选择界面皮肤" aria-expanded="false">◐</button>
@@ -5631,6 +5703,7 @@ candidates：${JSON.stringify(context)}
     const foot = $('.sidebar-foot');
     if (foot) foot.textContent = info && info.hasKey ? 'AI 已就绪 · Ctrl 1–6 切换' : 'AI 未配置 · 去「复习设置」';
     if (info) setCurrent(currentText(info, ''), info.hasKey ? 'ok' : 'bad');
+    if (window.APIOnboarding && typeof window.APIOnboarding.sync === 'function') window.APIOnboarding.sync(info);
   }
 
   async function loadProviders() {
@@ -12081,6 +12154,104 @@ ${schema}`;
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(init, 2300));
   else setTimeout(init, 2300);
+})();
+  </script>
+  <script>
+(function () {
+  'use strict';
+
+  /* 首次 AI 配置引导：只记录引导状态，不读取或保存 API Key。 */
+  const STATE_KEY = 'xz_api_onboarding_v1';
+  const card = document.getElementById('apiGuideCard');
+  const entry = document.getElementById('apiGuideEntry');
+  const again = document.getElementById('aiGuideAgain');
+  const go = document.getElementById('apiGuideGo');
+  const close = document.getElementById('apiGuideClose');
+  const later = document.getElementById('apiGuideLater');
+  if (!card || !entry || !again || !go || !close || !later) return;
+
+  let currentInfo = null;
+  let returnFocus = null;
+  let state = { seen: false, dismissed: false };
+  try {
+    const saved = JSON.parse(localStorage.getItem(STATE_KEY) || '{}');
+    state = { seen: !!saved.seen, dismissed: !!saved.dismissed };
+  } catch (_) {}
+
+  function saveState(patch) {
+    state = { ...state, ...patch };
+    try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (_) {}
+  }
+
+  function show(manual) {
+    if (!currentInfo || currentInfo.hasKey || !window.aiBridge) return;
+    if (manual) returnFocus = document.activeElement;
+    card.hidden = false;
+    if (manual) requestAnimationFrame(() => go.focus({ preventScroll: true }));
+  }
+
+  function hide(restoreFocus) {
+    card.hidden = true;
+    if (restoreFocus && returnFocus && returnFocus.isConnected) returnFocus.focus({ preventScroll: true });
+    returnFocus = null;
+  }
+
+  function dismiss() {
+    saveState({ dismissed: true });
+    hide(true);
+  }
+
+  function sync(info) {
+    currentInfo = info || null;
+    const unconfigured = !!(window.aiBridge && currentInfo && !currentInfo.hasKey);
+    entry.hidden = !unconfigured;
+    again.hidden = !unconfigured;
+    if (!unconfigured) { hide(false); return; }
+    /* seen 在首次实际展示时写入：后续启动不重复自动弹出，手动入口不受影响。 */
+    if (!state.seen) {
+      saveState({ seen: true });
+      show(false);
+    }
+  }
+
+  function goToConfig() {
+    hide(false);
+    document.getElementById('themePanel').hidden = true;
+    const nav = document.querySelector('.nav-item[data-tab="settings"]');
+    if (nav) nav.click();
+    const panel = document.getElementById('aiServicePanel');
+    const key = document.getElementById('aiKey');
+    if (!panel || !key) return;
+    const quiet = document.body.classList.contains('motion-off') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(() => {
+      panel.scrollIntoView({ behavior: quiet ? 'auto' : 'smooth', block: 'start' });
+      panel.classList.remove('ai-config-attention');
+      void panel.offsetWidth;
+      panel.classList.add('ai-config-attention');
+      setTimeout(() => key.focus({ preventScroll: true }), quiet ? 30 : 420);
+      setTimeout(() => panel.classList.remove('ai-config-attention'), 1600);
+    }, 60);
+  }
+
+  entry.addEventListener('click', () => show(true));
+  again.addEventListener('click', () => show(true));
+  go.addEventListener('click', goToConfig);
+  close.addEventListener('click', dismiss);
+  later.addEventListener('click', dismiss);
+  document.querySelectorAll('.nav-item').forEach((btn) => btn.addEventListener('click', () => hide(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || card.hidden || getComputedStyle(card).visibility === 'hidden') return;
+    e.preventDefault();
+    e.stopPropagation();
+    dismiss();
+  }, true);
+
+  window.APIOnboarding = { sync, show: () => show(true), dismiss, goToConfig };
+
+  /* loadConfig 可能早于本模块完成；主动同步一次，确保首次启动不会漏弹。 */
+  if (window.aiBridge && typeof window.aiBridge.getConfig === 'function') {
+    window.aiBridge.getConfig().then((info) => sync(info)).catch(() => {});
+  }
 })();
   </script>
 </body>
